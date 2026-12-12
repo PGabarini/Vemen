@@ -3,8 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Vemen</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&family=Oswald:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <title>EXP60K3 DC Wall box charger | Vemen</title>
+  <meta name="theme-color" content="#117f4e" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/index.css">
   <link rel="stylesheet" href="css/contacto.css">
   <link rel="stylesheet" href="css/productos.css">
@@ -14,77 +17,87 @@
 </head>
 <body>
   
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
   <header class="main-header">
-    <div class="top-line" aria-hidden="true">
+    <div class="top-line">
 
-      <div class="topGroup" id="groupRedes">
-        <span class="icon top" aria-hidden="true">
-           <img src="https://cdn-icons-png.flaticon.com/128/3670/3670274.png" alt="">
-         </span> 
-
-        <span class="icon top" aria-hidden="true">
-            <img src="https://cdn-icons-png.flaticon.com/128/1384/1384014.png" alt="">
+      <div class="topGroup" id="groupRedes" aria-hidden="true">
+        <span class="icon top">
+          <img src="https://cdn-icons-png.flaticon.com/128/3670/3670274.png" alt="" width="14" height="14">
+        </span>
+        <span class="icon top">
+          <img src="https://cdn-icons-png.flaticon.com/128/1384/1384014.png" alt="" width="14" height="14">
         </span>
       </div>
 
-
       <div class="topGroup">
         <div>
+          <a href="tel:+5492364332655">
             <span class="icon top" aria-hidden="true">
-              <img src="https://cdn-icons-png.flaticon.com/128/455/455705.png" alt="">
+              <img src="https://cdn-icons-png.flaticon.com/128/455/455705.png" alt="" width="14" height="14">
             </span>
             <span>+54 9 2364 33-2655</span>
+          </a>
         </div>
 
         <div>
+          <a href="mailto:consultas@vemen.com.ar">
             <span class="icon top" aria-hidden="true">
-              <img src="https://cdn-icons-png.flaticon.com/128/4314/4314565.png" alt="">
+              <img src="https://cdn-icons-png.flaticon.com/128/4314/4314565.png" alt="" width="14" height="14">
             </span>
             <span>consultas@vemen.com.ar</span>
+          </a>
         </div>
       </div>
 
     </div>
     <div class="nav-row">
-        
+
       <div class="logo">
-        <img src="imagenes/vemen-logo.png" alt="logo" > <!-- placeholder small logo -->
         <a class="name-frase-company" href="index.html">
-          <strong class="name-company">VEMEN</strong>
-          <p class="frase-company">Soluciones energeticas</p>
+          <img src="imagenes/vemen-logo.png" alt="Logo de Vemen" width="257" height="310">
+          <span class="logo-text">
+            <strong class="name-company">VEMEN</strong>
+            <span class="frase-company">Soluciones energéticas</span>
+          </span>
         </a>
       </div>
 
-      <nav class="menu" role="navigation" aria-label="Main menu">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
+        <span class="menu-toggle__bars" aria-hidden="true"></span>
+      </button>
+
+      <nav class="menu" id="menu-principal" aria-label="Menú principal">
         <a id="inicio" href="index.html">Inicio</a>
         <a id="productos" href="productos.html">Productos</a>
         <a href="contacto.html" id="contacto">Contactar</a>
       </nav>
 
     </div>
-
   </header>
 
-    <div class="page-header prod60">
-        <div class="overlay"></div>
-        <div class="header-content ">
-            <h1>EXP60K3</h1>
-            <p>DC Wall box charger</p>
-        </div>
-    </div>
+  <main id="contenido">
+    <section class="page-header prod60">
+      <div class="overlay" aria-hidden="true"></div>
+      <div class="header-content">
+        <h1>EXP60K3</h1>
+        <p>DC Wall box charger</p>
+      </div>
+    </section>
 
 <section class="spec-section">
   <div class="spec-inner">
 
-    <h2 class="spec-title">Technical Specification</h2>
+    <h2 class="spec-title">Especificaciones técnicas</h2>
     <div class="model-pill">EXP60K3</div>
 
 
     <div class="img-model">
-      <img src="imagenes/cargador60k.png" alt="">
+      <img src="imagenes/cargador60k.webp" alt="Cargador EXP60K3 DC Wall box charger" width="683" height="582">
     </div>
 
-    <div class="model-pill">Introduccion</div>
+    <div class="model-pill">Introducción</div>
     <div class="productIntroduction">
     <h3>Potencia de carga DC de 60 kW con dos conectores de carga DC + (opcional) cable de carga AC Tipo 2 de 22 kW</h3>
     <p>El cargador DC EXP60K3 está especialmente diseñado para instalaciones montadas en pared y en pedestal, 
@@ -414,73 +427,71 @@
 
   </div>
 </section>
+  </main>
 
-  <a class="consultaDetalle" href="contacto.html">
-    <p>Consultar</p>
-  </a>
 
-  <!-- FOOTER -->
+  <a class="consultaDetalle" href="contacto.html">Consultar</a>
+
 <footer class="site-footer">
   <div class="footer-inner">
     <!-- columna izquierda: logo + texto -->
     <div class="col logo-col">
-      <img src="imagenes/ia.png" alt="Vemen" class="footer-logo">
-      <p class="tagline">Servicio de reparación, venta e instalación de<br> cargadores para autos electricos</p>
+      <img src="imagenes/ia.png" alt="Vemen" class="footer-logo" width="446" height="310" loading="lazy">
+      <p class="tagline">Servicio de reparación, venta e instalación de<br> cargadores para autos eléctricos</p>
     </div>
 
-    <!-- columna central: contactos (emails) -->
+    <!-- columna central: contacto -->
     <div class="col contact-col">
       <h4>CONTACTO</h4>
       <ul class="contact-list">
         <li>
           <span class="icon" aria-hidden="true">
-            <img src="https://cdn-icons-png.flaticon.com/128/4314/4314565.png" alt="">
+            <img src="https://cdn-icons-png.flaticon.com/128/4314/4314565.png" alt="" width="20" height="20" loading="lazy">
           </span>
-          <span>consultas@vemen.com.ar</span>
+          <a href="mailto:consultas@vemen.com.ar">consultas@vemen.com.ar</a>
         </li>
         <li>
           <span class="icon" aria-hidden="true">
-            <img src="https://cdn-icons-png.flaticon.com/128/4314/4314565.png" alt="">
+            <img src="https://cdn-icons-png.flaticon.com/128/4314/4314565.png" alt="" width="20" height="20" loading="lazy">
           </span>
-          <span >pgabarini@vemen.com.ar</span>
+          <a href="mailto:pgabarini@vemen.com.ar">pgabarini@vemen.com.ar</a>
         </li>
         <li>
           <span class="icon" aria-hidden="true">
-            <img src="https://cdn-icons-png.flaticon.com/128/4314/4314565.png" alt="">
-            </span>
-          <span >fschiavone@vemen.com.ar</a>
+            <img src="https://cdn-icons-png.flaticon.com/128/4314/4314565.png" alt="" width="20" height="20" loading="lazy">
+          </span>
+          <a href="mailto:fschiavone@vemen.com.ar">fschiavone@vemen.com.ar</a>
         </li>
         <li>
           <span class="icon" aria-hidden="true">
-            <img src="https://cdn-icons-png.flaticon.com/128/455/455705.png" alt="">
+            <img src="https://cdn-icons-png.flaticon.com/128/455/455705.png" alt="" width="20" height="20" loading="lazy">
           </span>
-          <span>+54 9 2364 33-2655</span>
+          <a href="tel:+5492364332655">+54 9 2364 33-2655</a>
         </li>
       </ul>
     </div>
 
-    <!-- columna derecha: telefonos y redes -->
-         <div class="col contact-col">
+    <!-- columna derecha: redes -->
+    <div class="col contact-col">
       <h4>REDES</h4>
       <ul class="contact-list">
         <li>
           <span class="icon" aria-hidden="true">
-            <!-- sobre (inline SVG) -->
-            <img src="https://cdn-icons-png.flaticon.com/128/1384/1384014.png" alt="">
+            <img src="https://cdn-icons-png.flaticon.com/128/1384/1384014.png" alt="" width="20" height="20" loading="lazy">
           </span>
-          <a href="mailto:administracion@syrbomsrl.com.ar">Linkedin</a>
+          <a href="#">Linkedin</a>
         </li>
         <li>
           <span class="icon" aria-hidden="true">
-           <img src="https://cdn-icons-png.flaticon.com/128/3670/3670274.png" alt="">
+            <img src="https://cdn-icons-png.flaticon.com/128/3670/3670274.png" alt="" width="20" height="20" loading="lazy">
           </span>
-          <a href="mailto:consultas@syrbomsrl.com.ar">Instagram</a>
+          <a href="#">Instagram</a>
         </li>
         <li>
           <span class="icon" aria-hidden="true">
-            <img src="https://cdn-icons-png.flaticon.com/128/5969/5969020.png" alt="">
+            <img src="https://cdn-icons-png.flaticon.com/128/5969/5969020.png" alt="" width="20" height="20" loading="lazy">
           </span>
-          <a href="mailto:rrhh@syrbomsrl.com.ar">Twitter</a>
+          <a href="#">Twitter</a>
         </li>
       </ul>
     </div>
@@ -491,7 +502,7 @@
 
   <div class="footer-bottom">
     <div class="copyright">©2026 VEMEN</div>
-    <a href="https://pgabarini.github.io/portfolio/" target="_blank">Pablo Gabarini Web Developer</a>
+    <a href="https://nativoestudioweb.com" target="_blank" rel="noopener">Nativo Estudio Web</a>
   </div>
 </footer>
 

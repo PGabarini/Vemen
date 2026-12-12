@@ -3,193 +3,204 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Vemen</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&family=Oswald:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <title>Vemen | Cargadores para autos eléctricos</title>
+  <meta name="theme-color" content="#117f4e" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/index.css">
   <link rel="icon" href="imagenes/vemen-logo.png">
   <script src="js/index.js"></script>
 </head>
 <body>
   
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
   <header class="main-header">
-    <div class="top-line" aria-hidden="true">
+    <div class="top-line">
 
-      <div class="topGroup" id="groupRedes">
-        <span class="icon top" aria-hidden="true">
-           <img src="https://cdn-icons-png.flaticon.com/128/3670/3670274.png" alt="">
-         </span> 
-
-        <span class="icon top" aria-hidden="true">
-            <img src="https://cdn-icons-png.flaticon.com/128/1384/1384014.png" alt="">
+      <div class="topGroup" id="groupRedes" aria-hidden="true">
+        <span class="icon top">
+          <img src="https://cdn-icons-png.flaticon.com/128/3670/3670274.png" alt="" width="14" height="14">
+        </span>
+        <span class="icon top">
+          <img src="https://cdn-icons-png.flaticon.com/128/1384/1384014.png" alt="" width="14" height="14">
         </span>
       </div>
 
-
       <div class="topGroup">
         <div>
+          <a href="tel:+5492364332655">
             <span class="icon top" aria-hidden="true">
-              <img src="https://cdn-icons-png.flaticon.com/128/455/455705.png" alt="">
+              <img src="https://cdn-icons-png.flaticon.com/128/455/455705.png" alt="" width="14" height="14">
             </span>
             <span>+54 9 2364 33-2655</span>
+          </a>
         </div>
 
         <div>
+          <a href="mailto:consultas@vemen.com.ar">
             <span class="icon top" aria-hidden="true">
-              <img src="https://cdn-icons-png.flaticon.com/128/4314/4314565.png" alt="">
+              <img src="https://cdn-icons-png.flaticon.com/128/4314/4314565.png" alt="" width="14" height="14">
             </span>
             <span>consultas@vemen.com.ar</span>
+          </a>
         </div>
       </div>
 
     </div>
     <div class="nav-row">
-        
+
       <div class="logo">
-        <img src="imagenes/vemen-logo.png" alt="logo" >
         <a class="name-frase-company" href="index.html">
-          <strong class="name-company">VEMEN</strong>
-          <p class="frase-company">Soluciones energeticas</p>
+          <img src="imagenes/vemen-logo.png" alt="Logo de Vemen" width="257" height="310">
+          <span class="logo-text">
+            <strong class="name-company">VEMEN</strong>
+            <span class="frase-company">Soluciones energéticas</span>
+          </span>
         </a>
       </div>
 
-      <nav class="menu" role="navigation" aria-label="Main menu">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
+        <span class="menu-toggle__bars" aria-hidden="true"></span>
+      </button>
+
+      <nav class="menu" id="menu-principal" aria-label="Menú principal">
         <a id="inicio" href="index.html">Inicio</a>
         <a id="productos" href="productos.html">Productos</a>
         <a href="contacto.html" id="contacto">Contactar</a>
       </nav>
 
     </div>
-
   </header>
 
-  <section class="hero">
-<div class="hero__bg">
-  <div class="layer bottom"></div>
-  <div class="layer top"></div>
-</div>
-    <div class="hero__overlay" aria-hidden="true"></div>
-    <div class="hero__content">
-      <h1> <span class="vemen">VEMEN</span> <br>La energia del futuro</h1>
-      <p>Lo ultimo en cargadores para <br>autos electricos</p>
-    </div>
-  </section>
+  <main id="contenido">
 
-  <section class="seccion descripcion">
-    <div class="container">
-      <h2 >Especialistas en venta e instalacion <b>de cargadores para autos electricos</b></h2>
-      <div class="catalogo-container">
-        <div class="catalogo-descripcion">
-          <h2>Disponemos de la ultima tecnologia en cargadores</h2>
-          <h3>Vendemos cargadores que combinan tecnología robusta, 
-            diseño intuitivo y compatibilidad con las principales marcas y modelos.</h3>
-          <img id="img-celu" src="imagenes/cargadores.png"></img>
-          <p>Descrubre nuestros productos</p>
-          <a id="explorar" href="productos.html">Explorar</a>
-        </div>
-        <img id="img-compu" src="imagenes/cargadores.png"></img>
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="layer bottom"></div>
+        <div class="layer top"></div>
       </div>
-    </div>
-  </section>
+      <div class="hero__overlay" aria-hidden="true"></div>
+      <div class="hero__content">
+        <h1><span class="vemen">VEMEN</span><br>La energía del futuro</h1>
+        <p>Lo último en cargadores para <br>autos eléctricos</p>
+      </div>
+    </section>
 
-  <section class="seccion servicios">
-    <div class="container">
-      <h2>Quienes somos</h2>
-      <div class="services-grid">
-        
+    <section class="seccion descripcion">
+      <div class="container">
+        <h2 class="section-title">Especialistas en venta e instalación <b>de cargadores para autos eléctricos</b></h2>
+        <div class="catalogo-container">
+          <div class="catalogo-descripcion">
+            <h2>Disponemos de la última tecnología en cargadores</h2>
+            <h3>Vendemos cargadores que combinan tecnología robusta,
+              diseño intuitivo y compatibilidad con las principales marcas y modelos.</h3>
+            <img id="img-celu" src="imagenes/cargadores.webp" alt="Cargadores para autos eléctricos Vemen" width="991" height="787" loading="lazy">
+            <p>Descubre nuestros productos</p>
+            <a id="explorar" class="btn btn--primary" href="productos.html">Explorar</a>
+          </div>
+          <img id="img-compu" src="imagenes/cargadores.webp" alt="Cargadores para autos eléctricos Vemen" width="991" height="787" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion servicios">
+      <div class="container">
+        <h2 class="section-title">Quiénes somos</h2>
+        <div class="services-grid">
+
           <div>
-            <p class="quienesSomos"><span class="service-item">Somos una empresa creada por ingenieros, especializada en comercializar 
-              soluciones de carga para vehículos eléctricos pensadas para la vida real </span>
-              <br> <br>
-              <span class="service-item">Creemos que la adopción masiva de vehículos eléctricos depende de una carga accesible, segura y eficiente. </span>
-              <br><br>
-              <span class="service-item">Impulsamos una movilidad más limpia, reduciendo la huella ambiental sin complicaciones para quienes eligen electrificar su transporte. </span>
-              <br><br>
-              <span class="service-item">Entregamos tranquilidad, eficiencia y un acompañamiento integral desde la elección del equipo hasta 
-              su puesta en marcha. </span>
-            </p>
-
+            <ul class="quienesSomos">
+              <li class="service-item">Somos una empresa creada por ingenieros, especializada en comercializar
+                soluciones de carga para vehículos eléctricos pensadas para la vida real.</li>
+              <li class="service-item">Creemos que la adopción masiva de vehículos eléctricos depende de una carga accesible, segura y eficiente.</li>
+              <li class="service-item">Impulsamos una movilidad más limpia, reduciendo la huella ambiental sin complicaciones para quienes eligen electrificar su transporte.</li>
+              <li class="service-item">Entregamos tranquilidad, eficiencia y un acompañamiento integral desde la elección del equipo hasta
+                su puesta en marcha.</li>
+            </ul>
           </div>
 
           <aside class="qualities">
             <div class="big quality">SOMOS</div>
-            <div class="big ">PROFESIONALISMO</div>
-            <div class="big " >RESPONSABILIDAD</div>
-            <div class="big ">SEGURIDAD</div>
+            <div class="big">PROFESIONALISMO</div>
+            <div class="big">RESPONSABILIDAD</div>
+            <div class="big">SEGURIDAD</div>
           </aside>
 
-        
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <a class="whatsapp" target="_blank" aria-label="WhatsApp" href="https://wa.me/5491160436584?text=Hola!%20Estuve%20visitando%20la%20pagina%20oficial%20de%20Vemen.%20Me%20gustar%C3%ADa%20hacer%20una%20consulta">
+  </main>
+
+
+  <a class="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp" href="https://wa.me/5492364332655?text=Hola!%20Estuve%20visitando%20la%20pagina%20oficial%20de%20Vemen.%20Me%20gustar%C3%ADa%20hacer%20una%20consulta">
     <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <path d="M20.52 3.48A11.78 11.78 0 0012 0C5.37 0 .02 5.34.02 12 0 14.12.52 16.12 1.5 17.82L0 24l6.5-1.5A11.94 11.94 0 0012 24c6.63 0 12-5.37 12-12 0-3.2-1.24-6.15-3.48-8.52zM12 21.5c-1.83 0-3.61-.5-5.15-1.45l-.37-.23-3.86.9.86-3.75-.24-.38A9.6 9.6 0 012.5 12c0-5.24 4.26-9.5 9.5-9.5S21.5 6.76 21.5 12 17.24 21.5 12 21.5zM17.4 14.33c-.28-.14-1.66-.82-1.9-.91-.25-.09-.43-.14-.61.14-.18.28-.71.91-.87 1.1-.16.18-.31.2-.59.07-.28-.14-1.18-.44-2.25-1.38-.83-.7-1.39-1.57-1.55-1.84-.16-.27-.02-.42.12-.56.12-.12.28-.31.42-.46.14-.14.18-.25.28-.41.09-.16.05-.3-.02-.44-.07-.14-.61-1.48-.83-2.03-.22-.53-.44-.46-.61-.47-.16-.01-.35-.01-.54-.01s-.44.06-.67.31c-.23.25-.88.86-.88 2.09 0 1.23.9 2.42 1.02 2.59.12.18 1.78 2.88 4.32 3.92 1.54.66 2.74.84 3.68.68.56-.09 1.66-.68 1.9-1.33.24-.65.24-1.21.17-1.33-.07-.12-.25-.17-.53-.31z"/>
     </svg>
   </a>
 
-  <!-- FOOTER -->
 <footer class="site-footer">
   <div class="footer-inner">
     <!-- columna izquierda: logo + texto -->
     <div class="col logo-col">
-      <img src="imagenes/ia.png" alt="Vemen" class="footer-logo">
-      <p class="tagline">Servicio de venta e instalación de<br> cargadores para autos electricos</p>
+      <img src="imagenes/ia.png" alt="Vemen" class="footer-logo" width="446" height="310" loading="lazy">
+      <p class="tagline">Servicio de reparación, venta e instalación de<br> cargadores para autos eléctricos</p>
     </div>
 
-    <!-- columna central: contactos (emails) -->
+    <!-- columna central: contacto -->
     <div class="col contact-col">
       <h4>CONTACTO</h4>
       <ul class="contact-list">
         <li>
           <span class="icon" aria-hidden="true">
-            <img src="https://cdn-icons-png.flaticon.com/128/4314/4314565.png" alt="">
+            <img src="https://cdn-icons-png.flaticon.com/128/4314/4314565.png" alt="" width="20" height="20" loading="lazy">
           </span>
-          <span>consultas@vemen.com.ar</span>
+          <a href="mailto:consultas@vemen.com.ar">consultas@vemen.com.ar</a>
         </li>
         <li>
           <span class="icon" aria-hidden="true">
-            <img src="https://cdn-icons-png.flaticon.com/128/4314/4314565.png" alt="">
+            <img src="https://cdn-icons-png.flaticon.com/128/4314/4314565.png" alt="" width="20" height="20" loading="lazy">
           </span>
-          <span >pgabarini@vemen.com.ar</span>
+          <a href="mailto:pgabarini@vemen.com.ar">pgabarini@vemen.com.ar</a>
         </li>
         <li>
           <span class="icon" aria-hidden="true">
-            <img src="https://cdn-icons-png.flaticon.com/128/4314/4314565.png" alt="">
-            </span>
-          <span >fschiavone@vemen.com.ar</a>
+            <img src="https://cdn-icons-png.flaticon.com/128/4314/4314565.png" alt="" width="20" height="20" loading="lazy">
+          </span>
+          <a href="mailto:fschiavone@vemen.com.ar">fschiavone@vemen.com.ar</a>
         </li>
         <li>
           <span class="icon" aria-hidden="true">
-            <img src="https://cdn-icons-png.flaticon.com/128/455/455705.png" alt="">
+            <img src="https://cdn-icons-png.flaticon.com/128/455/455705.png" alt="" width="20" height="20" loading="lazy">
           </span>
-          <span>+54 9 2364 33-2655</span>
+          <a href="tel:+5492364332655">+54 9 2364 33-2655</a>
         </li>
       </ul>
     </div>
 
-    <!-- columna derecha: telefonos y redes -->
-         <div class="col contact-col">
+    <!-- columna derecha: redes -->
+    <div class="col contact-col">
       <h4>REDES</h4>
       <ul class="contact-list">
         <li>
           <span class="icon" aria-hidden="true">
-            <!-- sobre (inline SVG) -->
-            <img src="https://cdn-icons-png.flaticon.com/128/1384/1384014.png" alt="">
+            <img src="https://cdn-icons-png.flaticon.com/128/1384/1384014.png" alt="" width="20" height="20" loading="lazy">
           </span>
-          <a href="mailto:administracion@syrbomsrl.com.ar">Linkedin</a>
+          <a href="#">Linkedin</a>
         </li>
         <li>
           <span class="icon" aria-hidden="true">
-           <img src="https://cdn-icons-png.flaticon.com/128/3670/3670274.png" alt="">
+            <img src="https://cdn-icons-png.flaticon.com/128/3670/3670274.png" alt="" width="20" height="20" loading="lazy">
           </span>
-          <a href="mailto:consultas@syrbomsrl.com.ar">Instagram</a>
+          <a href="#">Instagram</a>
         </li>
         <li>
           <span class="icon" aria-hidden="true">
-            <img src="https://cdn-icons-png.flaticon.com/128/5969/5969020.png" alt="">
+            <img src="https://cdn-icons-png.flaticon.com/128/5969/5969020.png" alt="" width="20" height="20" loading="lazy">
           </span>
-          <a href="mailto:rrhh@syrbomsrl.com.ar">Twitter</a>
+          <a href="#">Twitter</a>
         </li>
       </ul>
     </div>
@@ -200,7 +211,7 @@
 
   <div class="footer-bottom">
     <div class="copyright">©2026 VEMEN</div>
-    <a href="https://pgabarini.github.io/portfolio/" target="_blank">Pablo Gabarini Web Developer</a>
+    <a href="https://nativoestudioweb.com" target="_blank" rel="noopener">Nativo Estudio Web</a>
   </div>
 </footer>
 

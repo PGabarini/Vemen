@@ -1,47 +1,48 @@
+// Marca que hay JS disponible (permite el menú desplegable en mobile)
+document.documentElement.classList.add('js');
 
 const fondosHero = [
-            "imagenes/autoelectrico.png",
-            "imagenes/autoelectrico2.png",
-            "imagenes/autoelectrico3.png"
-        ];
+    "imagenes/autoelectrico.webp",
+    "imagenes/autoelectrico2.webp",
+    "imagenes/autoelectrico3.webp"
+];
 let i = 0;
+
+const anchoMenuEscritorio = window.matchMedia('(min-width: 900px)');
+const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 document.addEventListener('DOMContentLoaded', () => {
 
-    marcarHeader()
+    marcarHeader();
+    iniciarMenu();
 
-    const herobg = document.getElementsByClassName('hero__bg')[0]
+    const herobg = document.querySelector('.hero__bg');
 
-    if(herobg){
-
+    if (herobg) {
         const topHero = document.querySelector('.layer.top');
         const bottomHero = document.querySelector('.layer.bottom');
         bottomHero.style.backgroundImage = `url(${fondosHero[0]})`;
-        
+
+        // Con "reducir movimiento" activado, se deja la primera imagen fija
+        if (reducirMovimiento.matches) return;
+
         const preload = fondosHero.map(src => {
-                return new Promise(resolve => {
-                    const img = new Image();
-                    img.src = src;
-                    img.onload = resolve;
-                });
+            return new Promise(resolve => {
+                const img = new Image();
+                img.onload = resolve;
+                img.onerror = resolve;
+                img.src = src;
             });
+        });
 
-            
-        Promise.all(preload).then(() => {   
-
-            cambiarImagen(fondosHero,bottomHero,topHero)
-
-            })
+        Promise.all(preload).then(() => {
+            cambiarImagen(fondosHero, bottomHero, topHero);
+        });
     }
-
-
 });
 
 
-
-
-
-function cambiarImagen(lista,bottom,top){
+function cambiarImagen(lista, bottom, top) {
 
     bottom.style.backgroundImage = `url(${lista[0]})`;
 
@@ -51,7 +52,6 @@ function cambiarImagen(lista,bottom,top){
 
         top.style.backgroundImage = `url(${lista[i]})`;
         top.style.opacity = 1;
-        
 
         setTimeout(() => {
             bottom.style.backgroundImage = top.style.backgroundImage;
@@ -62,50 +62,79 @@ function cambiarImagen(lista,bottom,top){
     }, 5000);
 }
 
-function marcarHeader(){
-    const ventana = window.location.pathname
-    const longitud = ventana.split('/').length
-    const ventanaActual = ventana.split('/')[longitud-1]
-    
-    switch(ventanaActual){
-        case "index.html": 
-            console.log("inicio")
-            const inicio = document.getElementById('inicio')
-            inicio.classList.add('enVentana')
-            break
 
+function marcarHeader() {
+    const partes = window.location.pathname.split('/');
+    const ventanaActual = partes[partes.length - 1];
+
+    let id = null;
+    let clase = 'enVentana';
+
+    switch (ventanaActual) {
+        case "":
+        case "index.html":
+            id = 'inicio';
+            break;
 
         case "contacto.html":
-            console.log("contacto")
-            var contacto = document.getElementById('contacto')
-            contacto.classList.add('dentro')
-            break
-
-        case "gracias.html":
-            console.log("gracias")
-            break
-
+            id = 'contacto';
+            clase = 'dentro';
+            break;
 
         case "productos.html":
-            console.log("productos")
-            var productos = document.getElementById('productos')
-            productos.classList.add('enVentana')
-            break
-
         case "detalle30k.html":
-            console.log("detalle30k")
-            
-            var productos = document.getElementById('productos')
-            productos.classList.add('enVentana')            
-            break
-
         case "detalle60k.html":
-            console.log("detalle60k")
-            console.log("productos")
-            var productos = document.getElementById('productos')
-            productos.classList.add('enVentana')            
-            break
-        
+            id = 'productos';
+            break;
     }
 
+    const link = id && document.getElementById(id);
+    if (link) {
+        link.classList.add(clase);
+        link.setAttribute('aria-current', 'page');
+    }
+}
+
+
+function iniciarMenu() {
+    const boton = document.querySelector('.menu-toggle');
+    const menu = document.getElementById('menu-principal');
+    if (!boton || !menu) return;
+
+    const abrir = () => {
+        menu.classList.add('is-open');
+        boton.setAttribute('aria-expanded', 'true');
+        boton.setAttribute('aria-label', 'Cerrar menú');
+    };
+
+    const cerrar = () => {
+        menu.classList.remove('is-open');
+        boton.setAttribute('aria-expanded', 'false');
+        boton.setAttribute('aria-label', 'Abrir menú');
+    };
+
+    boton.addEventListener('click', () => {
+        boton.getAttribute('aria-expanded') === 'true' ? cerrar() : abrir();
+    });
+
+    // Cerrar al elegir una opción, al tocar fuera o con Escape
+    menu.addEventListener('click', e => {
+        if (e.target.closest('a')) cerrar();
+    });
+
+    document.addEventListener('click', e => {
+        if (menu.classList.contains('is-open') && !e.target.closest('.nav-row')) cerrar();
+    });
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+            cerrar();
+            boton.focus();
+        }
+    });
+
+    // Al pasar a escritorio el menú vuelve a su estado normal
+    anchoMenuEscritorio.addEventListener('change', e => {
+        if (e.matches) cerrar();
+    });
 }
