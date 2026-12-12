@@ -8,7 +8,7 @@
 }
 
 .contactHeader {
-  background-image: url("../imagenes/contacto.webp");
+  --header-img: url("../imagenes/contacto.webp");
   padding-bottom: calc(var(--space-64) + var(--form-overlap));
 }
 

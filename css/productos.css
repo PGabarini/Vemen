@@ -3,7 +3,7 @@
    ========================================================= */
 
 .prodHeader {
-  background-image: url("../imagenes/cargadoresElectricos.webp");
+  --header-img: url("../imagenes/cargadoresElectricos.webp");
 }
 
 .prodsContainer {

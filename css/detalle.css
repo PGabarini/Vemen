@@ -3,11 +3,11 @@
    ========================================================= */
 
 .prod30 {
-  background-image: url("../imagenes/autoelectrico3.webp");
+  --header-img: url("../imagenes/autoelectrico3.webp");
 }
 
 .prod60 {
-  background-image: url("../imagenes/autoeelectricoCargador60.webp");
+  --header-img: url("../imagenes/autoeelectricoCargador60.webp");
 }
 
 .spec-section {

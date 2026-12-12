@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     iniciarMenu();
     iniciarReveal();
     iniciarSpotlight();
+    iniciarCarga();
 
     const herobg = document.querySelector('.hero__bg');
 
@@ -163,7 +164,6 @@ const SELECTORES_REVEAL = [
     '.section-title',
     '.catalogo-descripcion > *',
     '#img-compu',
-    '.service-item',
     '.qualities',
     '.prodContainer',
     '.spec-title',
@@ -231,7 +231,7 @@ function iniciarReveal() {
 function iniciarSpotlight() {
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
-    document.querySelectorAll('.prodContainer, .spec-card, .service-item, .qualities').forEach(el => {
+    document.querySelectorAll('.prodContainer, .spec-card').forEach(el => {
         el.addEventListener('pointermove', e => {
             const r = el.getBoundingClientRect();
             el.style.setProperty('--mx', `${e.clientX - r.left}px`);
@@ -242,4 +242,39 @@ function iniciarSpotlight() {
             el.style.removeProperty('--my');
         });
     });
+}
+
+
+// "Quiénes somos": el cable se carga a medida que se hace scroll
+function iniciarCarga() {
+    const lista = document.querySelector('.quienesSomos');
+    if (!lista) return;
+    const items = [...lista.querySelectorAll('.service-item')];
+
+    if (reducirMovimiento.matches) {
+        items.forEach(li => li.classList.add('is-cargado'));
+        return;
+    }
+
+    let programado = false;
+    const actualizar = () => {
+        programado = false;
+        const punto = window.innerHeight * 0.65;
+        const r = lista.getBoundingClientRect();
+        const progreso = Math.min(Math.max((punto - r.top) / r.height, 0), 1);
+        lista.style.setProperty('--carga', progreso.toFixed(3));
+        items.forEach(li => {
+            li.classList.toggle('is-cargado', li.getBoundingClientRect().top + 16 < punto);
+        });
+    };
+
+    actualizar();
+    const programar = () => {
+        if (!programado) {
+            programado = true;
+            requestAnimationFrame(actualizar);
+        }
+    };
+    window.addEventListener('scroll', programar, { passive: true });
+    window.addEventListener('resize', programar);
 }
